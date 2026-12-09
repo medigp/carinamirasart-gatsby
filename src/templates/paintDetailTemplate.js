@@ -29,6 +29,9 @@ const PaintTemplate = ({data}) => {
   const { composition, technique, orientation, serie, style, surface, category, tags } = classification
   const { productState, showProductState, priceEur, priceDollar, showPrice } = (sellingData || {})
 
+  const serieObject = data.serie
+  const serieTitle = (serieObject ? serieObject.title : null) || serie;
+
   const isMobile = useMediaQuery({ maxWidth : DeviceSize.mobile})
 
   const showOrientation = false
@@ -65,15 +68,15 @@ const PaintTemplate = ({data}) => {
                 <ListWrapper>
                   <DefinitionsList
                     className={'info-block-appear'}>
-                  {serie && serie !== 'Indefinida' && 
+                  {serieTitle && serieTitle !== 'Indefinida' && 
                       <>
                         <dt><TranslateText text='Serie' /></dt>
                         <dd>
                           {serieUrl && 
-                            <i><StyledLink to={serieUrl}>{serie}</StyledLink></i>
+                            <i><StyledLink to={serieUrl}>{serieTitle}</StyledLink></i>
                           }
                           {!serieUrl && 
-                            <i>{serie}</i>
+                            <i>{serieTitle}</i>
                           }
                         </dd>
                       </>
@@ -320,7 +323,11 @@ const BodyWrapper = styled.div`
 `
 
 export const query = graphql`
-    query PaintTemplate($id: String!) {
+    query PaintTemplate($id: String!, $serie: String) {
+      serie(reference: { eq: $serie }) {
+        title
+        serie
+      }
       paint(id: {eq: $id}) {
         id
         pageName
