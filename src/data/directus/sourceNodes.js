@@ -185,7 +185,7 @@ const artworkSizes = dimensions => array(dimensions)
   })
 
 const ARTWORK_FIELDS = [
-  "id", "reference", "sort", "sort_type", "date", "date_created", "date_updated", "show_on_home",
+  "id", "reference", "sort", "date", "date_created", "date_updated", "show_on_home",
   "main_image", "other_images.id", "other_images.sort", "other_images.directus_files_id", "seo_image",
   "dimensions.id", "dimensions.sort", "dimensions.height_cm", "dimensions.width_cm", "dimensions.depth_cm",
   "sale_status", "show_sale_status", "price_eur", "show_price", "quote_author", "show_quote",
@@ -224,7 +224,7 @@ const PAGE_FIELDS = [
 ]
 
 const PRESS_FIELDS = [
-  "id", "reference", "sort", "sort_type", "reference_date", "date_created", "date_updated",
+  "id", "reference", "sort", "reference_date", "date_created", "date_updated",
   "press_media.name",
   "external_url", "image", "translations.languages_code.language", "translations.title",
   "translations.subtitle", "translations.description", "translations.external_url",
@@ -232,7 +232,7 @@ const PRESS_FIELDS = [
 ]
 
 const BIOGRAPHY_FIELDS = [
-  "id", "reference", "sort", "sort_type", "reference_date", "date_start", "date_end", "date_created",
+  "id", "reference", "sort", "reference_date", "date_start", "date_end", "date_created",
   "date_updated", "external_url", "image", "translations.languages_code.language",
   "translations.title", "translations.subtitle", "translations.description",
   "translations.external_url", "translations.image_alt_text", "translations.year_label",
@@ -296,6 +296,7 @@ exports.sourceDirectusNodes = async helpers => {
             media: article.press_media.name,
             link: text.external_url || article.external_url,
             sortText: `${date}-sort-${chronologySort}`,
+            orderType : item.sort_type || "desc",
           }
         })
       } else if (item.reference === "about") {
@@ -310,6 +311,7 @@ exports.sourceDirectusNodes = async helpers => {
             date,
             link: text.external_url || event.external_url,
             sortText: `${date}-sort-${chronologySort}`,
+            orderType : item.sort_type || "desc",
           }
         })
       }
@@ -326,6 +328,7 @@ exports.sourceDirectusNodes = async helpers => {
         seo,
         paragraphs,
         sortParagraphs,
+        orderType : item.sort_type || "desc",
         lastModificationDate: modifiedDate(item),
         internal: { type: "PageText" },
       }
