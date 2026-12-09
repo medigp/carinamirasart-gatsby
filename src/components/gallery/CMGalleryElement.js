@@ -8,6 +8,8 @@ import { getR2WorkImage } from "../../data/r2Assets"
 const CMGalleryElement = ({imageInfo}) => {
     const { title, image : imageObject = {}, url, reference} = imageInfo
     const{ main = {}, image_alt_text = title } = imageObject
+    if(!main)
+        return null;
     const image = getImage(main.imageReference)
     const r2Image = getR2WorkImage(reference, main.name)
     const gatsbyImageStyle = {"viewTransitionName" : reference + "-paint"}

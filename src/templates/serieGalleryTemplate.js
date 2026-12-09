@@ -13,7 +13,7 @@ const GalleryTemplate = ({data, pageContext}) => {
   const { serieInfo = {} , allPaint = []} = data
   const { nodes = []} = allPaint
   const { serie : contextSerie , breadcrumbs : contextBreadcrumbs = [] } = pageContext
-  const { title = contextSerie, subtitle, description, breadcrumbs = contextBreadcrumbs} = (serieInfo || {})
+  const { title = contextSerie, subtitle, description, breadcrumbs = contextBreadcrumbs, orderType} = (serieInfo || {})
   const { quote = {}, cover = {} } =  (serieInfo || {})
   const { main : coverImage  = {}} = cover
   
@@ -54,7 +54,7 @@ const GalleryTemplate = ({data, pageContext}) => {
               }
             </LayoutContentWrapper>
             <LayoutContentWrapper>
-              <CMGallery list={nodes}/>
+              <CMGallery list={nodes} orderType={orderType}/>
             </LayoutContentWrapper>
         </Layout>
   )
@@ -143,6 +143,7 @@ query GalleryTemplate($serie: String!) {
       text
       showQuote
     }
+    orderType
   }
   altSeoImages: allPaint(
     filter: {classification: {serie: {eq: $serie}}}
@@ -170,6 +171,7 @@ query GalleryTemplate($serie: String!) {
       url
       reference
       title
+      order
       image {
         main {
           imageReference: childImageSharp {

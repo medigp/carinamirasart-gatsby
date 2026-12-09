@@ -185,7 +185,7 @@ const artworkSizes = dimensions => array(dimensions)
   })
 
 const ARTWORK_FIELDS = [
-  "id", "reference", "sort", "date", "date_created", "date_updated", "show_on_home",
+  "id", "reference", "sort", "sort_type", "date", "date_created", "date_updated", "show_on_home",
   "main_image", "other_images.id", "other_images.sort", "other_images.directus_files_id", "seo_image",
   "dimensions.id", "dimensions.sort", "dimensions.height_cm", "dimensions.width_cm", "dimensions.depth_cm",
   "sale_status", "show_sale_status", "price_eur", "show_price", "quote_author", "show_quote",
@@ -209,7 +209,7 @@ const ARTWORK_FIELDS = [
 ]
 
 const SERIES_FIELDS = [
-  "id", "reference", "sort", "date", "date_created", "date_updated", "main_image", "seo_image",
+  "id", "reference", "sort", "sort_type", "date", "date_created", "date_updated", "main_image", "seo_image",
   "quote_author", "show_quote", "translations.languages_code.language", "translations.title",
   "translations.subtitle", "translations.description", "translations.body", "translations.image_alt_text",
   "translations.quote_text", "translations.quote_author", "translations.wall_label_title",
@@ -218,13 +218,13 @@ const SERIES_FIELDS = [
 ]
 
 const PAGE_FIELDS = [
-  "id", "reference", "sort", "date_created", "date_updated", "main_image", "seo_image",
+  "id", "reference", "sort", "sort_type", "date_created", "date_updated", "main_image", "seo_image",
   "translations.languages_code.language", "translations.title", "translations.subtitle",
   "translations.body", "translations.seo_description", "translations.seo_keywords",
 ]
 
 const PRESS_FIELDS = [
-  "id", "reference", "sort", "reference_date", "date_created", "date_updated",
+  "id", "reference", "sort", "sort_type", "reference_date", "date_created", "date_updated",
   "press_media.name",
   "external_url", "image", "translations.languages_code.language", "translations.title",
   "translations.subtitle", "translations.description", "translations.external_url",
@@ -232,7 +232,7 @@ const PRESS_FIELDS = [
 ]
 
 const BIOGRAPHY_FIELDS = [
-  "id", "reference", "sort", "reference_date", "date_start", "date_end", "date_created",
+  "id", "reference", "sort", "sort_type", "reference_date", "date_start", "date_end", "date_created",
   "date_updated", "external_url", "image", "translations.languages_code.language",
   "translations.title", "translations.subtitle", "translations.description",
   "translations.external_url", "translations.image_alt_text", "translations.year_label",
@@ -350,6 +350,7 @@ exports.sourceDirectusNodes = async helpers => {
         url: localizedPath(`/${item.reference}/`, lang),
         reference: item.reference,
         order: item.sort || 0,
+        orderType : item.sort_type || "desc",
         pageName: item.reference,
         breadcrumbs: breadcrumbs(item.reference, translation.title, null, lang),
         date: item.date,

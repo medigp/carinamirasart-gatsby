@@ -18,6 +18,7 @@ exports.createSchemaCustomization = ({ actions }) => {
             hide : Boolean
             reference : String!
             order : Int!
+            orderType : String!
             pageName : String!
             breadcrumbs : [ BreadCrumb ]
             date: Date @dateformat
@@ -42,6 +43,7 @@ exports.createSchemaCustomization = ({ actions }) => {
             hide : Boolean
             reference : String!
             order : Int!
+            orderType : String!
             pageName : String!
             breadcrumbs : [ BreadCrumb ]
             date: Date @dateformat
@@ -66,6 +68,7 @@ exports.createSchemaCustomization = ({ actions }) => {
             hide : Boolean
             reference : String!
             order : Int!
+            orderType : String!
             pageName : String!
             breadcrumbs : [ BreadCrumb ]
             date: Date @dateformat
@@ -93,6 +96,7 @@ exports.createSchemaCustomization = ({ actions }) => {
             reference : String!
             pageName : String!
             order : Int!
+            orderType : String!
             breadcrumbs : [ BreadCrumb ]
             date: Date @dateformat
             classification : ClassificationData!
@@ -147,6 +151,7 @@ exports.createSchemaCustomization = ({ actions }) => {
             qrCode: String @createQRCode(fieldName: "url")
             date : Date
             order : Int
+            orderType : String
             productState : ProductStatesEnum
             image : ImageGroup
             breadcrumbs : [ BreadCrumb ]
@@ -398,6 +403,7 @@ exports.onCreateNode = async ({ node, getNode, actions, createNodeId }) => {
             seo : getSeoObjectByNode(node, _classification, 'Serie'),
             reference : reference || urlRef,
             order : node.frontmatter.order || 0,
+            orderType : node.frontmatter.orderType || "desc",
             breadcrumbs : _breadcrumbs,
             date : node.frontmatter.date,
             serie : _serie,
@@ -457,6 +463,7 @@ exports.onCreateNode = async ({ node, getNode, actions, createNodeId }) => {
             seo : getSeoObjectByNode(node, _classification, 'Paint'),
             reference : _reference || urlRef,
             order : node.frontmatter.order || 0,
+            orderType : node.frontmatter.orderType || "desc",
             pageName : _pageName,
             breadcrumbs : _breadcrumbs,
             date : node.frontmatter.date,
