@@ -599,8 +599,9 @@ const getSizesGroupObjectByItem = ( item ) => {
         inch_b = inch.breadth || 0
     }
 
-    if(cm_b === 0 && inch_b === 0)
-        cm_b = 3.5 // És l'estàndard que està fent servir
+    // Permetem el 0
+    //if(cm_b === 0 && inch_b === 0)
+    //    cm_b = 3.5 // És l'estàndard que està fent servir
 
     const inchToCmRate = 2.54
     if(cm_h === 0 && inch_h > 0)

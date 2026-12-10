@@ -9,6 +9,8 @@ import R2Image from "../../images/R2Image"
 import { getR2WorkImage } from "../../../data/r2Assets"
 
 const getImageElement = ( img, getThumb = false ) => {
+    if(!img)
+        return null
     const{ imageReference } = img
     if(!imageReference)
         return null

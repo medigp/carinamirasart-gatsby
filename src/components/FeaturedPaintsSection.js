@@ -187,6 +187,8 @@ const FeaturedPaintCard = ({paint, onClick}) => {
 const GalleryMoreCard = ({ paint, onClick }) => {
   const { title = 'Galeria', image: imageObject = {}, reference } = paint || {}
   const { main = {}, image_alt_text = title } = imageObject
+  if(!main)
+    return null
   const image = getImage(main.imageReference)
   const r2Image = getR2WorkImage(reference, main.name, true)
 
